@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebDynpro xmlns="http://www.sap.com/wd/webdynpro">
+  <View name="FiscalInfoView">
+    <Title>Fiscal Information Display</Title>
+    <VerticalLayout id="FiscalInfoPageLayout" width="100%">
+      <HorizontalLayout id="TopActionsLayout" hAlign="right" width="100%">
+        <Button id="GoButton" text="Go" design="Emphasized" onAction="onActionGo"/>
+        <Link id="HideFilterBarLink" text="Hide Filter Bar" onAction="onActionHideFilterBar"/>
+        <Link id="FiltersLink" text="Filters (1)" onAction="onActionShowFilters"/>
+      </HorizontalLayout>
+      <VerticalLayout id="FilterSectionLayout">
+        <HorizontalLayout id="FilterPinLayout" hAlign="right">
+          <Button id="FilterVariantPinButton" tooltip="Save Filter Variant" imageSource="~sapicons/pin" onAction="onActionFilterVariant"/>
+        </HorizontalLayout>
+        <MatrixLayout id="FilterFormLayout" colCount="6" cellPadding="Medium" width="100%">
+          <MatrixData row="1" col="1">
+            <Label id="LabelFiscalYear" text="Fiscal Year:"/>
+          </MatrixData>
+          <MatrixData row="1" col="2">
+            <HorizontalLayout id="FiscalYearInputLayout" width="100%">
+              <InputField id="InputFieldFiscalYear" value="{/FiscalInfoContext/FiscalYear}" width="100%"/>
+              <Button id="ValueHelpFiscalYear" tooltip="Value Help" imageSource="~sapicons/search" onAction="onActionValueHelpFiscalYear"/>
+            </HorizontalLayout>
+          </MatrixData>
+          <MatrixData row="1" col="3">
+            <Label id="LabelFiscalPeriod" text="Fiscal Period:"/>
+          </MatrixData>
+          <MatrixData row="1" col="4">
+            <HorizontalLayout id="FiscalPeriodInputLayout" width="100%">
+              <InputField id="InputFieldFiscalPeriod" value="{/FiscalInfoContext/FiscalPeriod}" width="100%"/>
+              <Button id="ValueHelpFiscalPeriod" tooltip="Value Help" imageSource="~sapicons/search" onAction="onActionValueHelpFiscalPeriod"/>
+            </HorizontalLayout>
+          </MatrixData>
+          <MatrixData row="1" col="5">
+            <Label id="LabelFiscalYearPeriod" text="Fiscal Year Period:"/>
+          </MatrixData>
+          <MatrixData row="1" col="6">
+            <HorizontalLayout id="FiscalYearPeriodInputLayout" width="100%">
+              <InputField id="InputFieldFiscalYearPeriod" value="{/FiscalInfoContext/FiscalYearPeriod}" placeholder="PPP/YYYY" width="100%"/>
+              <Button id="ValueHelpFiscalYearPeriod" tooltip="Value Help" imageSource="~sapicons/search" onAction="onActionValueHelpFiscalYearPeriod"/>
+            </HorizontalLayout>
+          </MatrixData>
+          <MatrixData row="2" col="1">
+            <Label id="LabelFiscalQuarter" text="Fiscal Quarter:"/>
+          </MatrixData>
+          <MatrixData row="2" col="2">
+            <HorizontalLayout id="FiscalQuarterInputLayout" width="100%">
+              <InputField id="InputFieldFiscalQuarter" value="{/FiscalInfoContext/FiscalQuarter}" width="100%"/>
+              <Button id="ValueHelpFiscalQuarter" tooltip="Value Help" imageSource="~sapicons/search" onAction="onActionValueHelpFiscalQuarter"/>
+            </HorizontalLayout>
+          </MatrixData>
+          <MatrixData row="2" col="3">
+            <Label id="LabelFiscalYearQuarter" text="Fiscal Year Quarter:"/>
+          </MatrixData>
+          <MatrixData row="2" col="4">
+            <HorizontalLayout id="FiscalYearQuarterInputLayout" width="100%">
+              <InputField id="InputFieldFiscalYearQuarter" value="{/FiscalInfoContext/FiscalYearQuarter}" placeholder="Q/YYYY" width="100%"/>
+              <Button id="ValueHelpFiscalYearQuarter" tooltip="Value Help" imageSource="~sapicons/search" onAction="onActionValueHelpFiscalYearQuarter"/>
+            </HorizontalLayout>
+          </MatrixData>
+          <MatrixData row="3" col="1">
+            <Label id="LabelFiscalWeek" text="Fiscal Week:"/>
+          </MatrixData>
+          <MatrixData row="3" col="2">
+            <HorizontalLayout id="FiscalWeekInputLayout" width="100%">
+              <InputField id="InputFieldFiscalWeek" value="{/FiscalInfoContext/FiscalWeek}" width="100%"/>
+              <Button id="ValueHelpFiscalWeek" tooltip="Value Help" imageSource="~sapicons/search" onAction="onActionValueHelpFiscalWeek"/>
+            </HorizontalLayout>
+          </MatrixData>
+          <MatrixData row="3" col="3">
+            <Label id="LabelFiscalYearWeek" text="Fiscal Year Week:"/>
+          </MatrixData>
+          <MatrixData row="3" col="4">
+            <HorizontalLayout id="FiscalYearWeekInputLayout" width="100%">
+              <InputField id="InputFieldFiscalYearWeek" value="{/FiscalInfoContext/FiscalYearWeek}" placeholder="WW/YYYY" width="100%"/>
+              <Button id="ValueHelpFiscalYearWeek" tooltip="Value Help" imageSource="~sapicons/search" onAction="onActionValueHelpFiscalYearWeek"/>
+            </HorizontalLayout>
+          </MatrixData>
+          <MatrixData row="3" col="5">
+            <Label id="LabelFiscalDayOfYear" text="Fiscal Day Of Year:"/>
+          </MatrixData>
+          <MatrixData row="3" col="6">
+            <HorizontalLayout id="FiscalDayOfYearInputLayout" width="100%">
+              <InputField id="InputFieldFiscalDayOfYear" value="{/FiscalInfoContext/FiscalDayOfYear}" width="100%"/>
+              <Button id="ValueHelpFiscalDayOfYear" tooltip="Value Help" imageSource="~sapicons/search" onAction="onActionValueHelpFiscalDayOfYear"/>
+            </HorizontalLayout>
+          </MatrixData>
+        </MatrixLayout>
+      </VerticalLayout>
+      <Spacer height="10px"/>
+      <VerticalLayout id="TableSectionLayout" width="100%">
+        <HorizontalLayout id="TableTitleAndToolbarLayout" vAlign="middle" width="100%">
+          <TextView id="TableTitle" text="Fiscal Information (5)" design="Heading4"/>
+          <Spacer width="auto"/>
+          <HorizontalLayout id="TableToolbarLayout">
+            <Button id="TableExportButton" tooltip="Export" imageSource="~sapicons/document-text" onAction="onActionTableExport"/>
+            <Button id="TableSettingsButton" tooltip="Settings" imageSource="~sapicons/settings" onAction="onActionTableSettings"/>
+            <Button id="TableVariantSelectionButton" tooltip="Variant Selection" imageSource="~sapicons/chart-table" onAction="onActionTableVariantSelection"/>
+            <DropDownByIndex id="TableActionsDropdown" tooltip="More Actions" onSelect="onActionTableMoreActions" width="auto">
+              <List value="{/FiscalInfoContext/TableActions}"/>
+            </DropDownByIndex>
+          </HorizontalLayout>
+        </HorizontalLayout>
+        <Table id="FiscalDataTable" dataSource="{/FiscalInfoContext/FiscalData}" selectionMode="multi" visibleRowCount="7" width="100%">
+          <Columns>
+            <TableColumn id="TableSelectionColumn" width="2rem">
+              <Header>
+                <CheckBox id="TableSelectHeaderCheckbox" enabled="true" checked="{/FiscalInfoContext/SelectedAllFiscalData}" onToggle="onToggleSelectAll"/>
+              </Header>
+              <CellEditor>
+                <CheckBox id="RowSelectCheckBox" selected="{Selected}" onToggle="onToggleRowSelection"/>
+              </CellEditor>
+            </TableColumn>
+            <TableColumn id="FiscalYearCol" headerText="Fiscal Year" sortable="true">
+              <CellEditor>
+                <TextView id="FiscalYearCell" text="{FiscalYear}"/>
+              </CellEditor>
+            </TableColumn>
+            <TableColumn id="FiscalPeriodCol" headerText="Fiscal Period" sortable="true">
+              <CellEditor>
+                <TextView id="FiscalPeriodCell" text="{FiscalPeriod}"/>
+              </CellEditor>
+            </TableColumn>
+            <TableColumn id="FiscalYearPeriodCol" headerText="Fiscal Year Period" sortable="true">
+              <CellEditor>
+                <TextView id="FiscalYearPeriodCell" text="{FiscalYearPeriod}"/>
+              </CellEditor>
+            </TableColumn>
+            <TableColumn id="FiscalQuarterCol" headerText="Fiscal Quarter" sortable="true">
+              <CellEditor>
+                <TextView id="FiscalQuarterCell" text="{FiscalQuarter}"/>
+              </CellEditor>
+            </TableColumn>
+            <TableColumn id="FiscalYearQuarterCol" headerText="Fiscal Year Quarter" sortable="true">
+              <CellEditor>
+                <TextView id="FiscalYearQuarterCell" text="{FiscalYearQuarter}"/>
+              </CellEditor>
+            </TableColumn>
+            <TableColumn id="FiscalWeekCol" headerText="Fiscal Week" sortable="true">
+              <CellEditor>
+                <TextView id="FiscalWeekCell" text="{FiscalWeek}"/>
+              </CellEditor>
+            </TableColumn>
+            <TableColumn id="FiscalYearWeekCol" headerText="Fiscal Year Week" sortable="true">
+              <CellEditor>
+                <TextView id="FiscalYearWeekCell" text="{FiscalYearWeek}"/>
+              </CellEditor>
+            </TableColumn>
+            <TableColumn id="FiscalDayOfYearCol" headerText="Fiscal Day Of Year" sortable="true">
+              <CellEditor>
+                <TextView id="FiscalDayOfYearCell" text="{FiscalDayOfYear}"/>
+              </CellEditor>
+            </TableColumn>
+          </Columns>
+        </Table>
+      </VerticalLayout>
+    </VerticalLayout>
+  </View>
+  <Controller name="FiscalInfoViewController">
+    <Methods>
+      <Method name="onActionGo"/>
+      <Method name="onActionHideFilterBar"/>
+      <Method name="onActionShowFilters"/>
+      <Method name="onActionFilterVariant"/>
+      <Method name="onActionValueHelpFiscalYear"/>
+      <Method name="onActionValueHelpFiscalPeriod"/>
+      <Method name="onActionValueHelpFiscalYearPeriod"/>
+      <Method name="onActionValueHelpFiscalQuarter"/>
+      <Method name="onActionValueHelpFiscalYearQuarter"/>
+      <Method name="onActionValueHelpFiscalWeek"/>
+      <Method name="onActionValueHelpFiscalYearWeek"/>
+      <Method name="onActionValueHelpFiscalDayOfYear"/>
+      <Method name="onActionTableExport"/>
+      <Method name="onActionTableSettings"/>
+      <Method name="onActionTableVariantSelection"/>
+      <Method name="onActionTableMoreActions"/>
+      <Method name="onToggleSelectAll"/>
+      <Method name="onToggleRowSelection"/>
+    </Methods>
+    <Context>
+      <ContextNode name="FiscalInfoContext" type="Controller" cardinality="1..1">
+        <ContextAttribute name="FiscalYear" type="string" defaultValue=""/>
+        <ContextAttribute name="FiscalPeriod" type="string" defaultValue=""/>
+        <ContextAttribute name="FiscalYearPeriod" type="string" defaultValue=""/>
+        <ContextAttribute name="FiscalQuarter" type="string" defaultValue="=1 x"/>
+        <ContextAttribute name="FiscalYearQuarter" type="string" defaultValue=""/>
+        <ContextAttribute name="FiscalWeek" type="string" defaultValue=""/>
+        <ContextAttribute name="FiscalYearWeek" type="string" defaultValue=""/>
+        <ContextAttribute name="FiscalDayOfYear" type="string" defaultValue=""/>
+        <ContextAttribute name="SelectedAllFiscalData" type="boolean" defaultValue="false"/>
+        <ContextNode name="FiscalData" type="Controller" cardinality="0..n" leadSelection="true">
+          <ContextAttribute name="Selected" type="boolean" defaultValue="false"/>
+          <ContextAttribute name="FiscalYear" type="string"/>
+          <ContextAttribute name="FiscalPeriod" type="string"/>
+          <ContextAttribute name="FiscalYearPeriod" type="string"/>
+          <ContextAttribute name="FiscalQuarter" type="string"/>
+          <ContextAttribute name="FiscalYearQuarter" type="string"/>
+          <ContextAttribute name="FiscalWeek" type="string"/>
+          <ContextAttribute name="FiscalYearWeek" type="string"/>
+          <ContextAttribute name="FiscalDayOfYear" type="string"/>
+        </ContextNode>
+        <ContextNode name="TableActions" type="Controller" cardinality="0..n">
+          <ContextAttribute name="key" type="string"/>
+          <ContextAttribute name="value" type="string"/>
+        </ContextNode>
+      </ContextNode>
+    </Context>
+  </Controller>
+</WebDynpro>
